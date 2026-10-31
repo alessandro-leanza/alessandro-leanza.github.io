@@ -15,7 +15,6 @@ const socialImage = publicAssetExists(media.architecture) ? media.architecture :
 ---
 <ProjectLayout title={conceptbot.title} description={conceptbot.description} socialImage={socialImage}>
   <ProjectHero
-    eyebrow="LLM PLANNING / KNOWLEDGE GRAPHS / ROBOTICS"
     title={conceptbot.title}
     subtitle={conceptbot.subtitle}
     publicationStatus={conceptbot.publicationStatus}
@@ -35,7 +34,7 @@ const socialImage = publicAssetExists(media.architecture) ? media.architecture :
   />
 
   <section class="section project-section" aria-labelledby="problem-title">
-    <SectionHeading id="problem-title" title="The problem" number="01" />
+    <SectionHeading id="problem-title" title="The problem" />
     <div class="project-prose">
       <p>LLM-based robot planners can produce plausible action sequences while still missing commonsense information that matters for the task: whether an object is fragile, dangerous, poisonous, suitable for holding liquid, or unsafe in combination with another object.</p>
       <p>The problem becomes harder when user instructions are ambiguous or implicit. A request may describe a need rather than explicitly name the object and destination required to satisfy it.</p>
@@ -44,7 +43,7 @@ const socialImage = publicAssetExists(media.architecture) ? media.architecture :
   </section>
 
   <section class="section project-section" aria-labelledby="approach-title">
-    <SectionHeading id="approach-title" title="Approach" number="02" />
+    <SectionHeading id="approach-title" title="Approach" />
     <ProjectPipeline stages={stages} />
     <aside class="project-callout" aria-labelledby="risk-title">
       <h3 id="risk-title">Risk-aware reasoning</h3>
@@ -54,20 +53,20 @@ const socialImage = publicAssetExists(media.architecture) ? media.architecture :
   </section>
 
   <section class="section project-section" aria-labelledby="results-title">
-    <SectionHeading id="results-title" title="Key results" number="03" />
+    <SectionHeading id="results-title" title="Key results" />
     <p class="project-lead">ConceptBot was evaluated on a 47-instruction symbolic planning benchmark spanning unambiguous, ambiguous, implicit, risk-aware, materials, and toxicity tasks. The percentages below measure planning-policy correctness rather than physical robot task success.</p>
     <div class="metrics-grid">{metrics.map(metric => <MetricCard {...metric} />)}</div>
     <p class="project-note results-qualification">The symbolic benchmark evaluates task-level policy correctness. The controlled robot runs separately demonstrate planner-to-execution integration under supported perception and manipulation conditions; they do not establish general perception, grasping, placement-stability, or controller robustness.</p>
   </section>
 
   <section class="section project-section" aria-labelledby="grounding-title">
-    <SectionHeading id="grounding-title" title="Why grounding matters" number="04" />
+    <SectionHeading id="grounding-title" title="Why grounding matters" />
     <p class="project-lead">In a representative risk-sensitive task, the baseline places a bottle inside a ceramic bowl, creating a potential breakage risk. ConceptBot uses object-property and risk information through OPE and URP to construct a safer structured request, placing the bottle in front of the bowl instead.</p>
     <ProjectMedia label="Risk-sensitive ConceptBot vs baseline example" image={media.qualitative} alt="OPE, URP, and Planner reasoning above a comparison of ConceptBot placing the bottle in front of the bowl and SayCan placing it inside" />
   </section>
 
   <section class="section project-section" aria-labelledby="deployment-title">
-    <SectionHeading id="deployment-title" title="From symbolic planning to robot execution" number="05" />
+    <SectionHeading id="deployment-title" title="From symbolic planning to robot execution" />
     <div class="project-prose">
       <p>ConceptBot was integrated with both simulation and physical manipulation stacks. In simulation, representative tasks used a UR5e robot with a Robotiq 2F85 gripper in PyBullet, with CLIPort used for pick-and-place execution. Real-world trials used a Franka Emika Panda with an Intel RealSense D435 RGB-D camera, YOLOv8 object detection, and FrankaPy for execution.</p>
       <p>The deployment experiments were intentionally separated from the symbolic benchmark so that planning-policy correctness is not confused with end-to-end perception or control performance.</p>
@@ -76,12 +75,12 @@ const socialImage = publicAssetExists(media.architecture) ? media.architecture :
   </section>
 
   <section class="section project-section" aria-labelledby="technical-title">
-    <SectionHeading id="technical-title" title="Technical snapshot" number="06" />
+    <SectionHeading id="technical-title" title="Technical snapshot" />
     <TechnicalSnapshot entries={snapshot} />
   </section>
 
   <section class="section project-section evaluation-section" aria-labelledby="evaluation-title">
-    <SectionHeading id="evaluation-title" title="Evaluation design" number="07" />
+    <SectionHeading id="evaluation-title" title="Evaluation design" />
     <details class="evaluation-details">
       <summary>Benchmark composition and policy evaluation</summary>
       <div class="project-prose">
@@ -96,7 +95,7 @@ const socialImage = publicAssetExists(media.architecture) ? media.architecture :
   </section>
 
   <section class="section project-section" aria-labelledby="publication-title">
-    <SectionHeading id="publication-title" title="Publication" number="08" />
+    <SectionHeading id="publication-title" title="Publication" />
     <div class="project-publication">
       <h3>ConceptBot: {conceptbot.subtitle}</h3>
       <p class="project-authors">{conceptbot.authors.join(', ')}</p>

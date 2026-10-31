@@ -27,11 +27,11 @@ const hasImage = publicAssetExists(image);
     </a>
   ) : (
     <div class="project-media-placeholder">
-      <span class="eyebrow">Media placeholder</span>
+      <span class="media-placeholder-label">Media placeholder</span>
       <span>{label}</span>
     </div>
   )}
-  {(hasVideo || hasImage) && <figcaption>{label}{hasImage && !hasVideo && <span class="figure-size-hint" aria-hidden="true">Open full size ↗</span>}</figcaption>}
+  {(hasVideo || hasImage) && <figcaption>{label}{hasImage && !hasVideo && <span class="figure-size-hint" aria-hidden="true">Open full size</span>}</figcaption>}
 </figure>
 <!-- Videos start paused, including for reduced-motion users. Native controls
      provide explicit playback and pause; autoplay is intentionally omitted. -->

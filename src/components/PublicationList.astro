@@ -6,9 +6,8 @@ interface Props {
 const { publications = selectedPublications } = Astro.props;
 ---
 <ol class="publication-list" aria-label="Selected publications">
-  {publications.map((publication, index) => (
+  {publications.map(publication => (
     <li>
-      <span class="publication-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <div>
         <h3>{publication.paper ? <a href={publication.paper}>{publication.title}</a> : publication.title}</h3>
         <p>{publication.authors.join(', ')}</p>

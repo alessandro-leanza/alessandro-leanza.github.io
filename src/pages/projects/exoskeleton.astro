@@ -12,7 +12,6 @@ import { exoskeleton, exoskeletonStages, exoskeletonSnapshot, exoskeletonMetrics
 ---
 <ProjectLayout title={exoskeleton.title} description={exoskeleton.description} socialImage={publicAssetExists(exoskeleton.media.architecture) ? exoskeleton.media.architecture : undefined}>
   <ProjectHero
-    eyebrow="MULTIMODAL PERCEPTION / ADAPTIVE CONTROL / WEARABLE ROBOTICS"
     title={exoskeleton.title}
     subtitle="Connecting task context with the timing and magnitude of physical assistance."
     intro={exoskeleton.intro}
@@ -25,7 +24,7 @@ import { exoskeleton, exoskeletonStages, exoskeletonSnapshot, exoskeletonMetrics
 
   <section class="section project-section exoskeleton-problem" aria-labelledby="exoskeleton-problem">
     <div class="problem-copy">
-      <SectionHeading id="exoskeleton-problem" title="The problem" number="01" />
+      <SectionHeading id="exoskeleton-problem" title="The problem" />
       <div class="project-prose">
         <p>During manual handling, useful support depends on both when assistance is activated and how it adapts to the task. Posture alone does not describe which object the user is attending to, whether it is being handled, or what load it introduces.</p>
         <p>This project investigates how visual and gaze information can complement the signals available to a back-support exoskeleton, connecting scene understanding with physical assistance.</p>
@@ -35,7 +34,7 @@ import { exoskeleton, exoskeletonStages, exoskeletonSnapshot, exoskeletonMetrics
   </section>
 
   <section class="section project-section" aria-labelledby="exoskeleton-approach">
-    <SectionHeading id="exoskeleton-approach" title="Approach" number="02" />
+    <SectionHeading id="exoskeleton-approach" title="Approach" />
     <ProjectPipeline stages={exoskeletonStages} />
     <aside class="project-callout" aria-labelledby="exoskeleton-semantic-context">
       <h3 id="exoskeleton-semantic-context">Semantic context without blocking assistance</h3>
@@ -44,7 +43,7 @@ import { exoskeleton, exoskeletonStages, exoskeletonSnapshot, exoskeletonMetrics
   </section>
 
   <section class="section project-section" aria-labelledby="exoskeleton-results">
-    <SectionHeading id="exoskeleton-results" title="Selected experimental results" number="03" />
+    <SectionHeading id="exoskeleton-results" title="Selected experimental results" />
     <p class="project-lead">Controlled stooping and lifting experiments evaluated assistance timing, perceived interaction quality, and muscular activation. These are separate evaluations: a single-participant gaze ablation, a 15-participant questionnaire study, and a preliminary 5-participant EMG study.</p>
     <div class="metrics-grid metrics-grid-three">{exoskeletonMetrics.map(metric => <MetricCard {...metric} />)}</div>
     <div class="project-prose results-qualification">
@@ -54,7 +53,7 @@ import { exoskeleton, exoskeletonStages, exoskeletonSnapshot, exoskeletonMetrics
   </section>
 
   <section class="section project-section" aria-labelledby="exoskeleton-implementation">
-    <SectionHeading id="exoskeleton-implementation" title="Implementation" number="04" />
+    <SectionHeading id="exoskeleton-implementation" title="Implementation" />
     <div class="project-prose">
       <p>The public code integrates the Tobii perception application, a Moteus motor-controller node, and a ROS 2 admittance controller. Perception cues and joint-state information inform a finite-state assistance policy for pick-and-place handling.</p>
       <p>The controller blends trunk and payload compensation, ramps stiffness and damping between interaction profiles, and publishes telemetry for inspecting the system’s behaviour. The perception models and control settings are tied to the experimental setup; this overview makes no claim of general deployment performance.</p>
@@ -63,7 +62,7 @@ import { exoskeleton, exoskeletonStages, exoskeletonSnapshot, exoskeletonMetrics
   </section>
 
   <section class="section project-section" aria-labelledby="exoskeleton-resources">
-    <SectionHeading id="exoskeleton-resources" title="Resources" number="05" />
+    <SectionHeading id="exoskeleton-resources" title="Resources" />
     <p class="project-lead">Explore the public control stack and the earlier arXiv preprint for further context.</p>
     <p class="project-note">The linked preprint is an earlier version and may not include all figures or experimental results summarized on this page.</p>
     <div class="publication-actions">

@@ -13,7 +13,6 @@ import { graphrag, graphragMetrics, graphragStages, graphragSnapshot, graphragBi
 ---
 <ProjectLayout title={graphrag.title} description={graphrag.description} socialImage={publicAssetExists(graphrag.architecture) ? graphrag.architecture : undefined}>
   <ProjectHero
-    eyebrow="LOCAL LLMs / GRAPH RETRIEVAL / ROBOT PLANNING"
     title={graphrag.title}
     subtitle={graphrag.paperTitle}
     publicationStatus={graphrag.publicationStatus}
@@ -25,7 +24,7 @@ import { graphrag, graphragMetrics, graphragStages, graphragSnapshot, graphragBi
   <ProjectMedia label="Provenance-aware graph planning architecture" image={graphrag.architecture} alt="Object-associated text is converted into evidence-linked facts, retrieved as a task-relevant subgraph, and passed to a constrained local LLM planner" />
 
   <section class="section project-section" aria-labelledby="graphrag-problem">
-    <SectionHeading id="graphrag-problem" title="The problem" number="01" />
+    <SectionHeading id="graphrag-problem" title="The problem" />
     <div class="project-prose">
       <p>LLM planners can reference objects or actions that are unavailable, or make unsupported assumptions about materials, hazards, and affordances. A transient prompt does not provide a reusable record of what the system knows or where that knowledge came from.</p>
       <p>This project builds an inspectable, object-centric memory from scene-associated evidence and retrieves only the context needed for the current instruction.</p>
@@ -33,7 +32,7 @@ import { graphrag, graphragMetrics, graphragStages, graphragSnapshot, graphragBi
   </section>
 
   <section class="section project-section" aria-labelledby="graphrag-approach">
-    <SectionHeading id="graphrag-approach" title="Approach" number="02" />
+    <SectionHeading id="graphrag-approach" title="Approach" />
     <ProjectPipeline stages={graphragStages} />
     <aside class="project-callout" aria-labelledby="graphrag-provenance">
       <h3 id="graphrag-provenance">Evidence stays attached to the facts</h3>
@@ -42,7 +41,7 @@ import { graphrag, graphragMetrics, graphragStages, graphragSnapshot, graphragBi
   </section>
 
   <section class="section project-section" aria-labelledby="graphrag-results">
-    <SectionHeading id="graphrag-results" title="Key results" number="03" />
+    <SectionHeading id="graphrag-results" title="Key results" />
     <p class="project-lead">The manuscript compares task decomposition across six categories from the ConceptBot task suite. The selected results below are reported symbolic planning outcomes, not physical robot task-success rates.</p>
     <div class="metrics-grid">{graphragMetrics.map(metric => <MetricCard {...metric} />)}</div>
     <p class="project-note results-qualification">GraphRAG improves on full ConceptBot in Materials and Toxicity; full ConceptBot remains slightly stronger on Implicit and Risk-Aware tasks. These results do not establish grasping, collision avoidance, placement stability, or controller robustness.</p>
@@ -53,7 +52,7 @@ import { graphrag, graphragMetrics, graphragStages, graphragSnapshot, graphragBi
   </section>
 
   <section class="section project-section" aria-labelledby="graphrag-scope">
-    <SectionHeading id="graphrag-scope" title="Scope and limitations" number="04" />
+    <SectionHeading id="graphrag-scope" title="Scope and limitations" />
     <div class="project-prose">
       <p>The framework operates at the semantic/task-decomposition layer. Restricted action templates reduce unsupported outputs, but do not replace reachability, graspability, geometric, or interaction-risk checks in downstream robot skills.</p>
       <p>Knowledge coverage matters: unresolved object names, missing sources, and broad material or toxicity descriptions can still lead to incorrect plans. Provenance makes those dependencies inspectable; it does not certify the facts or guarantee safe execution.</p>
@@ -61,12 +60,12 @@ import { graphrag, graphragMetrics, graphragStages, graphragSnapshot, graphragBi
   </section>
 
   <section class="section project-section" aria-labelledby="graphrag-technical">
-    <SectionHeading id="graphrag-technical" title="Technical snapshot" number="05" />
+    <SectionHeading id="graphrag-technical" title="Technical snapshot" />
     <TechnicalSnapshot entries={graphragSnapshot} />
   </section>
 
   <section class="section project-section" aria-labelledby="graphrag-publication">
-    <SectionHeading id="graphrag-publication" title="Publication" number="06" />
+    <SectionHeading id="graphrag-publication" title="Publication" />
     <div class="project-publication">
       <h3>{graphrag.paperTitle}</h3>
       <p class="project-authors">{graphrag.authors.join(', ')}</p>

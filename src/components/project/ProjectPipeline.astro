@@ -5,9 +5,8 @@ interface Props {
 const { stages } = Astro.props;
 ---
 <ol class="project-pipeline" aria-label="Planning pipeline">
-  {stages.map((stage, index) => (
+  {stages.map(stage => (
     <li>
-      <span class="pipeline-step" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <h3>{stage.name}</h3>
       {stage.title && <p class="pipeline-title">{stage.title}</p>}
       <p>{stage.text}</p>
