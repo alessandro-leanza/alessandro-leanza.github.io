@@ -1,28 +1,43 @@
 ---
-import { publicAssetExists } from '../utils/publicAsset';
-
-interface Props {
-  title: string;
-  description: string;
-  tags?: string[];
-  href?: string;
-  image?: string;
-  imageAlt?: string;
-}
-const { title, description, tags = [], href, image, imageAlt = title } = Astro.props;
-const hasImage = publicAssetExists(image);
+import type { Project as Props } from '../data/projects';
+const { title, description, status, href, image, imageAlt, result, paper, code, preview, demo } = Astro.props;
 ---
-<article class:list={['project-card', { 'project-card-linked': !!href }]}>
-  <div class:list={['project-image', { 'project-image-has-media': hasImage, 'project-image-placeholder': !hasImage }]}>
-    {hasImage ? (
-      <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
-    ) : (
-      <span>Project image placeholder</span>
-    )}
-  </div>
+<article class="project-card">
+  <a class="project-image project-image-has-media" href={href} aria-label={`Explore ${title}`}>
+    <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+    {preview && <video muted playsinline preload="none" aria-hidden="true" data-src={preview}></video>}
+  </a>
   <div class="project-body">
-    <h3>{href ? <a href={href} aria-label={`View ${title} project`}>{title}</a> : title}</h3>
+    <span class="badge">{status}</span>
+    <h3><a href={href}>{title}</a></h3>
     <p>{description}</p>
-    {tags.length > 0 && <ul class="tags" aria-label="Research topics">{tags.map(tag => <li>{tag}</li>)}</ul>}
+    <p class="finding">{result}</p>
+    <div class="resources">
+      <a href={href}>Project</a>
+      {paper && <a href={paper}>{status === 'Preprint' ? 'Earlier preprint' : 'Paper'}</a>}
+      {code && <a href={code}>Code</a>}
+      {demo && <a href={demo}>{preview ? 'Demo' : 'Task sequences'}</a>}
+    </div>
   </div>
 </article>
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLVideoElement>('.project-image video').forEach(video => {
+    const card = video.closest('article')!;
+    const stop = () => {
+      video.pause();
+      video.classList.remove('playing');
+    };
+    card.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || reduce.matches) return;
+      if (!video.src) video.src = video.dataset.src!;
+      video.muted = true;
+      video.currentTime = 0;
+      video.play().catch(stop);
+    });
+    video.addEventListener('playing', () => video.classList.add('playing'));
+    video.addEventListener('ended', stop);
+    card.addEventListener('pointerleave', stop);
+    reduce.addEventListener('change', stop);
+  });
+</script>

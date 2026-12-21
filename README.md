@@ -80,3 +80,9 @@ asserted. See `public/projects/exoskeleton/README.md` for asset provenance and
 the matching project-repository paths.
 The shared project hero supports optional authors, a custom paper-link label,
 and hiding the citation link when no citation section is provided.
+
+## Portfolio updates
+
+The homepage and project archive share `src/data/projects.ts`. Each preview is a muted 4.8-second WebM loaded on mouse entry only, with reduced motion respected. ConceptBot uses the overview video from 00:26. The exoskeleton clip shows the gaze selection step from 00:13 in [video_out_0.mp4](https://github.com/alessandro-leanza/Exoskeleton/blob/main/exo_control/exo_control/plots/video_out_0.mp4). Projects without matching clips retain still figures.
+
+The build renders a 1200 × 630 social card for each project and generates the sitemap. ResearchMeta emits citation tags on individual project pages. Keep the publication list flat and use verified publication details only.

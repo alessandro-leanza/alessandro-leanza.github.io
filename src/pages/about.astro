@@ -12,15 +12,34 @@ import { links } from '../data/links';
       from ConceptNet to help a robot decide what to move and where to place it when instructions leave details implicit.
       Our <a href="/projects/conceptbot/#publication-title">paper</a> appeared in <em>Biomimetic Intelligence and Robotics</em> in 2026.</p>
     <p>{profile.practice}</p>
-    <h2>Education</h2>
-    <dl class="education-list">
+    <h2>Research timeline</h2>
+    <ol class="timeline">
+      <li><time datetime="2026-10">October 2026</time>
+        <h3><a href="/projects/conceptbot/">ConceptBot</a> published</h3>
+        <p>Biomimetic Intelligence and Robotics · Article 100381</p>
+      </li>
+      <li><time datetime="2026-09">September 2026 – present</time>
+        <h3>AI training program lead at SUPSI</h3>
+        <p>I coordinate the design of a 30-hour course on enterprise AI and Microsoft 365 Copilot.</p>
+      </li>
+      <li><time datetime="2026">2026</time>
+        <h3>Decision Science Alliance International Summer Conference</h3>
+        <p>Our <a href="/projects/graphrag/">graph-based robot planning paper</a> was accepted for the DSA ISC proceedings.</p>
+      </li>
+      <li><time datetime="2025">2025</time>
+        <h3>IEEE CASE</h3>
+        <p>I co-organized Generative Physical AI for Robotics.</p>
+      </li>
       {profile.education.map(entry => (
-        <div>
-          <dt>{entry.degree}</dt>
-          <dd>{entry.institution}<span>{entry.period}</span></dd>
-        </div>
+        <li>
+          <span>{entry.period}</span>
+          <h3>{entry.degree}</h3>
+          <p>{entry.institution}</p>
+        </li>
       ))}
-    </dl>
+    </ol>
+    <h2>Teaching</h2>
+    <p>I gave invited PhD lectures on foundation models and knowledge graphs in robotics at the University of Milano-Bicocca and on diffusion policies for compliant robotics at Politecnico di Milano.</p>
     <div class="profile-actions">
       <ProfileLink href={links.cv} label="CV (PDF)" />
       <ProfileLink href={links.email} label="Email" />

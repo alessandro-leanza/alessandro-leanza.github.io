@@ -192,3 +192,76 @@ nav a:hover, nav a[aria-current='page'] { color: var(--accent); text-decoration:
 .education-list dt { color: var(--text); font-weight: 500; }
 .education-list dd { margin: 0.4rem 0 0; font-size: 0.85rem; }
 .education-list dd span { display: block; font-size: 0.8rem; margin-top: 0.2rem; }
+
+/* Shared navigation and anchor offsets */
+html { scroll-padding-top: 6.5rem; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  min-height: 4.75rem;
+  padding-block: .85rem;
+  background: var(--background);
+  background: color-mix(in srgb, var(--background) 90%, transparent);
+  backdrop-filter: blur(18px);
+}
+.site-name { font-weight: 600; }
+.intro { display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
+.intro img { width: min(27%, 17.5rem); height: auto; border-radius: 50%; }
+.eyebrow { color: var(--accent); font-size: .82rem; letter-spacing: .07em; font-weight: 600; }
+.intro h1 { font-size: clamp(2.1rem, 4.5vw, 3.75rem); letter-spacing: -.045em; margin: .35rem 0; }
+.intro .hero-role a { text-decoration-thickness: 1px; }
+.intro .hero-actions a { display: inline-flex; align-items: center; gap: .45rem; font-size: .9rem; }
+.intro .hero-actions a:not(:hover) { text-decoration: none; }
+.project-image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+.project-image video { position: absolute; inset: 0; width: 100%; height: 100%; background: white; opacity: 0; }
+.project-image video.playing { opacity: 1; }
+.project-body h3 { margin-top: .55rem; font-size: 1.2rem; }
+.badge, .resources a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: .8rem;
+  border-radius: .45rem;
+  padding: .3rem .7rem;
+}
+.badge { background: color-mix(in srgb, var(--accent) 10%, var(--background)); font-weight: 600; }
+.project-body .finding { color: var(--text); padding-left: .8rem; border-left: 2px solid var(--accent); }
+.resources { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.resources a { border: 1px solid var(--border); text-decoration: none; min-height: 2.35rem; }
+.resources a:hover { border-color: var(--accent); background: var(--surface); }
+.publication-list li { display: grid; grid-template-columns: 12rem 1fr; gap: 1.75rem; }
+.publication-list img { width: 100%; height: auto; object-fit: contain; aspect-ratio: 8/5; background: white; border-radius: .55rem; border: 1px solid var(--border); }
+.publication-list strong { color: var(--text); }
+.publication-list p { font-size: .9rem; }
+.timeline { list-style: none; margin: 1.75rem 0 0 .4rem; padding: 0 0 0 1.6rem; border-left: 1px solid var(--border); }
+.timeline li { position: relative; padding-bottom: 1.75rem; }
+.timeline li::before { content: ''; position: absolute; top: .5rem; left: calc(-1.6rem - 6px); width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.timeline time, .timeline span { color: var(--accent); font-size: .85rem; }
+.timeline h3 { color: var(--text); margin: .2rem 0; }
+.timeline p { font-size: .95rem; }
+@media (max-width: 700px) {
+  html { scroll-padding-top: 8rem; }
+  .site-header { padding-block: .5rem .85rem; gap: .45rem; }
+  .intro { flex-direction: column-reverse; align-items: start; gap: 1.2rem; padding-block: 2rem; }
+  .intro img { width: 7.5rem; }
+  .intro .hero-actions { gap: .6rem 1rem; }
+  .publication-list li { grid-template-columns: 1fr; gap: 1rem; }
+  .publication-list img { max-width: 11rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+  .project-image, .resources a, .intro svg { transition: transform .2s ease, border-color .2s ease; }
+  .project-image video { transition: opacity .18s ease; }
+  .project-image:hover, .resources a:hover, .intro a:hover svg { transform: translateY(-2px); }
+}
+@media (max-width: 460px) {
+  .intro .hero-actions { display: grid; grid-template-columns: repeat(2, max-content); gap: .8rem 1.6rem; }
+}
