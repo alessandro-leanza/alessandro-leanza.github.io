@@ -1,22 +1,22 @@
 ---
 import { selectedPublications, type Publication } from '../data/publications';
-interface Props {
-  publications?: Publication[];
-}
+interface Props { publications?: Publication[] }
 const { publications = selectedPublications } = Astro.props;
 ---
 <ol class="publication-list" aria-label="Selected publications">
-  {publications.map(publication => (
+  {publications.map(pub => (
     <li>
+      <img src={pub.image} width="192" height="120" loading="lazy" alt="" />
       <div>
-        <h3>{publication.paper ? <a href={publication.paper}>{publication.title}</a> : publication.title}</h3>
-        <p>{publication.authors.join(', ')}</p>
-        <p class="publication-status">{publication.status}</p>
-        <p>{publication.citationLabel}</p>
-        <div class="publication-links">
-          {publication.paper && <a href={publication.paper}>Paper</a>}
-          {publication.project && <a href={publication.project}>Project</a>}
-          {publication.code && <a href={publication.code}>Code</a>}
+        <h3><a href={pub.paper ?? pub.project}>{pub.title}</a></h3>
+        <p>{pub.authors.map((author, index) => <>{index > 0 && ', '}{author === 'Alessandro Leanza' ? <strong>{author}</strong> : author}</>)}</p>
+        <p class="publication-status">{pub.status} {pub.citationLabel}</p>
+        <div class="resources">
+          {pub.pdf && <a href={pub.pdf}>Preprint PDF</a>}
+          {pub.paper && <a href={pub.paper}>DOI</a>}
+          <a href={pub.project}>Project</a>
+          {pub.code && <a href={pub.code}>Code</a>}
+          <a href={pub.project + '#citation'}>{pub.paper ? 'BibTeX' : 'Provisional BibTeX'}</a>
         </div>
       </div>
     </li>

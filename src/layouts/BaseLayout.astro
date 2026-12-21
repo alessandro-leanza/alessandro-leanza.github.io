@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ResearchMeta from '../components/ResearchMeta.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -12,7 +13,7 @@ interface Props {
 }
 const { title, description, home = false, pageTitle = `${title} | Alessandro Leanza`, socialImage } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const previewImage = socialImage ? new URL(socialImage, Astro.site) : undefined;
+const previewImage = socialImage ? new URL('/social/' + Astro.url.pathname.split('/')[2] + '.jpg', Astro.site) : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -30,6 +31,9 @@ const previewImage = socialImage ? new URL(socialImage, Astro.site) : undefined;
       }
     </script>
     {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <ResearchMeta />
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />
@@ -38,6 +42,11 @@ const previewImage = socialImage ? new URL(socialImage, Astro.site) : undefined;
     {description && <meta property="og:description" content={description} />}
     <meta name="twitter:card" content={previewImage ? 'summary_large_image' : 'summary'} />
     {previewImage && <meta property="og:image" content={previewImage} />}
+    {previewImage && <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:image" content={previewImage} />
+    </>}
     {previewImage && <meta property="og:image:alt" content={`${title} — project figure`} />}
   </head>
   <body>

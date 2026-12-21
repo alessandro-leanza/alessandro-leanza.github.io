@@ -1,0 +1,36 @@
+---
+import { selectedPublications } from '../data/publications';
+import { conceptbot } from '../data/conceptbot';
+import { links } from '../data/links';
+const path = Astro.url.pathname;
+const profile = {
+  '@type': 'Person', '@id': new URL('/#alessandro', Astro.site).href,
+  name: 'Alessandro Leanza', jobTitle: 'PhD candidate in Informatics',
+  url: Astro.site, image: new URL('/alessandro-leanza.webp', Astro.site),
+  affiliation: { '@type': 'Organization', name: 'IDSIA USI–SUPSI', url: 'https://www.idsia.ch/' },
+  sameAs: [links.scholar, links.github, links.linkedin],
+};
+const papers = selectedPublications.filter(pub => path === pub.project || path === '/publications/').map(pub => ({
+  '@type': 'ScholarlyArticle',
+  headline: pub.title, url: new URL(pub.project, Astro.site), image: new URL(pub.image, Astro.site),
+  author: pub.authors.map(name => name === profile.name ? profile : { '@type': 'Person', name }),
+  ...(pub.paper === conceptbot.paper ? {
+    datePublished: '2026-10', identifier: conceptbot.doi, sameAs: conceptbot.paper,
+    isPartOf: { '@type': 'Periodical', name: 'Biomimetic Intelligence and Robotics' },
+  } : { creativeWorkStatus: 'Accepted' }),
+}));
+const graph = { '@context': 'https://schema.org', '@graph': papers.length ? papers : [profile] };
+const current = selectedPublications.find(pub => path === pub.project);
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
+{current && <>
+  <meta name="citation_title" content={current.title} />
+  {current.authors.map(author => <meta name="citation_author" content={author} />)}
+  {current.paper === conceptbot.paper && <>
+    <meta name="citation_publication_date" content="2026/10" />
+    <meta name="citation_journal_title" content="Biomimetic Intelligence and Robotics" />
+    <meta name="citation_doi" content={conceptbot.doi} />
+    <meta name="citation_firstpage" content="100381" />
+    <meta name="citation_arxiv_id" content="2509.00570" />
+  </>}
+</>}

@@ -7,7 +7,9 @@ export interface Publication {
   status: string;
   citationLabel: string;
   paper?: string;
-  project?: string;
+  project: string;
+  image: string;
+  pdf?: string;
   code?: string;
 }
 
@@ -18,6 +20,8 @@ export const selectedPublications: Publication[] = [
     authors: conceptbot.authors,
     status: conceptbot.publicationStatus,
     citationLabel: `DOI ${conceptbot.doi}`,
+    image: conceptbot.media.architecture,
+    pdf: conceptbot.preprint.replace('/abs/', '/pdf/'),
     paper: conceptbot.paper,
     project: '/projects/conceptbot/',
     code: conceptbot.code,
@@ -27,6 +31,7 @@ export const selectedPublications: Publication[] = [
     authors: graphrag.authors,
     status: graphrag.publicationStatus,
     citationLabel: 'Paper ID 25 · Proceedings forthcoming',
+    image: graphrag.architecture,
     paper: graphrag.paper,
     project: '/projects/graphrag/',
     code: graphrag.code,
