@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { conceptbot } from '../data/conceptbot';
 import Hero from '../components/home/Hero.astro';
 import SelectedProjects from '../components/home/SelectedProjects.astro';
 import ResearchFocus from '../components/home/ResearchFocus.astro';
@@ -12,8 +13,27 @@ import AboutPreview from '../components/home/AboutPreview.astro';
   home
 >
   <Hero />
+  <section class="news" aria-labelledby="news-title">
+    <h2 id="news-title">News</h2>
+    <time datetime="2026-10">October 2026</time>
+    <p>Our paper on <a href="/projects/conceptbot/">ConceptBot</a> is now published in
+      <a href={conceptbot.paper}><em>Biomimetic Intelligence and Robotics</em></a>.</p>
+  </section>
   <SelectedProjects />
   <ResearchFocus />
   <SelectedPublications />
   <AboutPreview />
 </BaseLayout>
+
+<style>
+  .news {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--border);
+  }
+  time { color: var(--muted); font-size: 0.875rem; }
+  .news p { flex: 1 1 30rem; }
+</style>

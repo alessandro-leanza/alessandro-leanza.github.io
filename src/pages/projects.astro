@@ -6,12 +6,12 @@ import { graphrag } from '../data/graphrag';
 import { compliance } from '../data/compliance';
 import { exoskeleton } from '../data/exoskeleton';
 ---
-<BaseLayout title="Projects">
+<BaseLayout title="Projects" description="Robotics research by Alessandro Leanza on task planning, knowledge graphs, compliant manipulation and exoskeleton assistance.">
   <h1>Projects</h1>
   <div class="project-grid">
     <ProjectCard
       title="ConceptBot"
-      description="Knowledge-graph-grounded commonsense reasoning for LLM-based robot task planning."
+      description="ConceptBot uses commonsense knowledge to turn ambiguous instructions into pick-and-place plans."
       tags={['Knowledge Graphs', 'LLM Planning', 'Robot Planning']}
       href="/projects/conceptbot/"
       image={conceptbot.media.qualitative}

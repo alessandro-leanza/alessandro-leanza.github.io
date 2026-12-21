@@ -1,11 +1,14 @@
+const doi = '10.1016/j.birob.2026.100381';
+
 export const conceptbot = {
   title: 'ConceptBot',
-  publicationStatus: 'Accepted in 2026 for publication in Biomimetic Intelligence and Robotics (BIROB).',
-  publicationVenueUrl: 'https://www.sciencedirect.com/journal/biomimetic-intelligence-and-robotics',
-  subtitle: 'Knowledge-Graph–Grounded Commonsense for Task Decomposition in LLM Robot Planning',
+  publicationStatus: 'Biomimetic Intelligence and Robotics (2026), article 100381.',
+  doi,
+  subtitle: 'Knowledge-graph-grounded commonsense for task decomposition in LLM robot planning',
   description: 'ConceptBot is a knowledge-graph-grounded LLM framework for commonsense, ambiguity-aware, and risk-aware robot task planning.',
   authors: ['Alessandro Leanza', 'Angelo Moroncelli', 'Giuseppe Vizzari', 'Francesco Braghin', 'Loris Roveda', 'Blerina Spahiu'],
-  paper: 'https://arxiv.org/abs/2509.00570',
+  paper: `https://doi.org/${doi}`,
+  preprint: 'https://arxiv.org/abs/2509.00570',
   code: 'https://github.com/alessandro-leanza/ConceptBot',
   media: {
     architecture: '/projects/conceptbot/architecture.png',
@@ -37,9 +40,11 @@ export const snapshot = [
   { label: 'Evaluated LLM backbones', value: 'GPT-4o-mini · DeepSeek-R1 · Llama-3.3-70B-Instruct' },
   { label: 'Implementation', value: 'Python · Docker' },
 ];
-export const bibtex = `@article{leanza2025conceptbot,
-  title={ConceptBot: Knowledge-Graph--Grounded Commonsense for Task Decomposition in LLM Robot Planning},
+export const bibtex = `@article{leanza2026conceptbot,
+  title={{ConceptBot}: Knowledge-graph-grounded commonsense for task decomposition in {LLM} robot planning},
   author={Leanza, Alessandro and Moroncelli, Angelo and Vizzari, Giuseppe and Braghin, Francesco and Roveda, Loris and Spahiu, Blerina},
-  journal={arXiv preprint arXiv:2509.00570},
-  year={2025}
+  journal={Biomimetic Intelligence and Robotics},
+  year={2026},
+  pages={100381},
+  doi={${doi}}
 }`;
